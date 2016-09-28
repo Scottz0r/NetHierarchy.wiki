@@ -1,4 +1,3 @@
-# Serializable Nodes
 ## Issues with Serialization
 The `Node<T>` class has an issue when it comes to serialization. A self referencing loop is created when AddChild() is called. Because of this reference loop, serializers will fail. The following example will cause an error when attempting to serialize with JSON.net:
 
