@@ -26,3 +26,4 @@ NetHierarchy can also quickly convert a `Node<T>` into a `SerializableNode<T>` w
 ```
 var writeMe = (SerializableNode<string>)coolParents;
 ```
+See the [[Serializable Nodes]] page for more information.
