@@ -19,7 +19,7 @@ var child = new Node<string>("This is a child.");
 root.AddChild(child);
 ````
 
-When `AddChild(Node<T>)` is used, the child node will get its `Parent` property set. Alternatively, a node can be added directly to a Node's `Children` property; however, the child node's `Parent` property will not be assigned. If you are concerned about circular dependencies and serialization, please check out the SerializableNode class, and how to convert between `Node<T>` and `SerializableNode<T>`.
+When `AddChild(Node<T>)` is used, the child node will get its `Parent` property set. Alternatively, a node can be added directly to a Node's `Children` property; however, the child node's `Parent` property will not be assigned. If you are concerned about circular dependencies and serialization, please check out the [[Serializable Nodes]] page, and how to convert between `Node<T>` and `SerializableNode<T>`.
 
 ## Family Trees
 You can easily return the descendants and ancestors of a `Node<T>`. Please note that a `Node<T>` is considered a descendant of itself, therefore calling `node.GetDescendants()` on a leaf-level node (a node with no children) will return a collection containing only itself.
