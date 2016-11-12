@@ -27,3 +27,21 @@ NetHierarchy can also quickly convert a `Node<T>` into a `SerializableNode<T>` w
 var writeMe = (SerializableNode<string>)coolParents;
 ```
 See the [[Serializable Nodes]] page for more information.
+
+## Hierarchy Generation
+NetHierarchy contains a powerful [[Hierarchy Builder]] class that can automatically generate hierarchies from a collection of objects with one method call. The HierarchyBuilder class is very flexible, where simple or complex values can mark parent-child relationships. 
+
+```
+var funnyCollection = new List<FunnyStuff>
+{
+    new FunnyStuff { A = 3, B = 10, C = 'A', Parent = -2 },
+    new FunnyStuff { A = 12, B = 4508, C = '@', Parent = (3 ^ 10 ^ 'A') },
+    new FunnyStuff {A = 44, B = 123, C = 'e', Parent = (3 ^ 10 ^ 'A')  }
+};
+
+//Build a hierarchy using a hashing function for the primary key (second parameter).
+Node<FunnyStuff> uhh = HierarchyBuilder.GenerateHierarchy(funnyCollection, x => (x.A ^ x.B ^ x.C), x => x.Parent, -2);
+```
+
+See the [[Hierarchy Builder]] page for more information.
+
