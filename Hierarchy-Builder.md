@@ -25,7 +25,7 @@ The `GenerateHierarchy` method will throw a `HierarchyBuilderException` if more 
 ## Examples
 ### Simple Single Root Node
 Building a single root node with simple keys is straight-forward. The following example will build a single root node using the `EmployeeId` field as a primary key and the `BossId` field as the parent key.
-```
+```c#
 var org = new List<Employee>
 {
     new Employee(1, null, "Bossman"),
@@ -39,7 +39,7 @@ Node<Employee> tree = HierarchyBuilder.GenerateHierarchy(org, x => x.EmployeeId,
 
 ### Multiple Root Nodes
 Building a collection of multiple root nodes is just as easy as building a single root node. The following example shows how to generate a collection of root nodes using the `GenerateHierarchies` method. The keys for the example `Cat` object are Guids, where an `Guid.Empty` value marks a root node.
-```
+```c#
 var Kuro = new Cat(Guid.NewGuid(), Guid.Empty, "Kuro");
 var Amber = new Cat(Guid.NewGuid(), Kuro.CatId, "Amber");
 var Tippy = new Cat(Guid.NewGuid(), Guid.Empty, "Tippy");
@@ -51,7 +51,7 @@ IEnumerable<Node<Cat>> kittyTree = HierarchyBuilder.GenerateHierarchies(cats, x 
 
 ### Complex Keys
 The generic `Func<T, TKey>` parameters can specify simple field values, or complex functions that generate a unique key. The following example uses a simple XOR hashing function to generate a primary keys for a complex object. The parent key is an integer that is the result of the hashing function. A value of -2 marks a data point as being a root node.
-```
+```c#
 var funnyCollection = new List<FunnyStuff>
 {
     new FunnyStuff { A = 3, B = 10, C = 'A', Parent = -2 },
