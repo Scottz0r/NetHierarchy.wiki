@@ -10,7 +10,7 @@ NetHierarchy supports the following frameworks:
 
 ## First Glance
 A quick peek at what NetHierarchy can do:
-```
+```c#
 var root = new Node<string>("Root");
 var parent1 = new Node<string>("Parent #1");
 var parent2 = new Node<string>("Parent #2");
@@ -23,7 +23,7 @@ var coolParents = child.ParentsWhere(x => x.Data.Contains("#1"));
 ```
 
 NetHierarchy can also quickly convert a `Node<T>` into a `SerializableNode<T>` which is suitable for writing to XML and JSON:
-```
+```c#
 var writeMe = (SerializableNode<string>)coolParents;
 ```
 See the [[Serializable Nodes]] page for more information.
@@ -31,7 +31,7 @@ See the [[Serializable Nodes]] page for more information.
 ## Hierarchy Generation
 NetHierarchy contains a powerful [[Hierarchy Builder]] class that can automatically generate hierarchies from a collection of objects with one method call. The HierarchyBuilder class is very flexible, where simple or complex values can mark parent-child relationships. 
 
-```
+```c#
 var funnyCollection = new List<FunnyStuff>
 {
     new FunnyStuff { A = 3, B = 10, C = 'A', Parent = -2 },
